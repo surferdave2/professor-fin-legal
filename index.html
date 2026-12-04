@@ -4,45 +4,201 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Professor Fin</title>
-<meta name="description" content="A fishing companion for your phone: how the fishing looks for your water today, a plan for the trip, and a journal that remembers every catch.">
+<meta name="description" content="Professor Fin reads the weather, the water and the season for your spot, then tells you how to fish it today. Forecasts for over 120 species, trip plans, a catch journal and a fishing reference. From Kusch Apps LLC.">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Professor Fin">
-<meta property="og:description" content="A fishing companion for your phone: how the fishing looks for your water today, a plan for the trip, and a journal that remembers every catch.">
+<meta property="og:description" content="Know when to go, where to fish and what to throw. Forecasts for over 120 species, trip plans and a journal that remembers every catch.">
 <meta property="og:url" content="https://professorfin.kuschapps.com/">
 <meta property="og:image" content="https://professorfin.kuschapps.com/icon.png">
 <meta name="twitter:card" content="summary">
 <style>
-:root { --paper:#F5EFE3; --ink:#23201B; --muted:#625E57; --rust:#A9552C; --rule:#DDD4C2; }
+:root { --paper:#F5EFE3; --card:#FBF7EF; --ink:#23201B; --muted:#625E57; --rust:#A9552C; --rule:#DDD4C2; }
 @media (prefers-color-scheme: dark) {
-  :root { --paper:#1B1915; --ink:#F1EADB; --muted:#A8A196; --rust:#E0916B; --rule:#38342C; }
+  :root { --paper:#1B1915; --card:#23201B; --ink:#F1EADB; --muted:#A8A196; --rust:#E0916B; --rule:#38342C; }
 }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--paper); color:var(--ink);
   font:18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width:560px; margin:0 auto; padding:64px 24px 48px; }
-img { display:block; width:96px; height:96px; border-radius:22%; margin:0 0 28px; }
-h1 { font:600 2.6rem/1.1 Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin:0 0 .5em; }
+.wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+h1, h2, h3 { font-family:Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight:600; }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 .4em; }
+h2 { font-size:1.65rem; line-height:1.2; margin:0 0 .6em; }
+h3 { font-size:1.2rem; line-height:1.25; margin:0 0 .3em; }
 p { margin:0 0 1.1em; }
-.soon { font:15px/1.4 ui-monospace, "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:1.6em 0 2em; }
 a { color:var(--rust); }
-footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:15px; }
+.mono { font:14px/1.4 ui-monospace, "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.hero { padding:64px 24px 32px; }
+.hero img.icon { display:block; width:96px; height:96px; border-radius:22%; margin:0 0 28px; }
+.tagline { font-size:1.2rem; margin:0 0 .9em; }
+.lede { color:var(--muted); max-width:36em; }
+.status { margin:1.4em 0 0; }
+.shots { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:24px; padding:8px 24px 28px;
+  max-width:1240px; margin:0 auto; }
+.shots figure { flex:0 0 220px; margin:0; scroll-snap-align:start; }
+.shots img { display:block; width:220px; height:auto; aspect-ratio:375/812; border-radius:18px;
+  border:1px solid var(--rule); box-shadow:0 6px 18px rgba(0,0,0,.12); background:var(--card); }
+.shots figcaption { font-size:15px; color:var(--muted); margin-top:10px; line-height:1.4; }
+section { padding:44px 0; border-top:1px solid var(--rule); }
+.features { display:grid; grid-template-columns:1fr 1fr; gap:28px 32px; }
+.features p { font-size:16.5px; color:var(--muted); margin:0; }
+ul { margin:0 0 1.1em; padding-left:1.2em; }
+li { margin:0 0 .45em; }
+.plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:18px; }
+.plan { background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:22px 24px; }
+.plan ul { font-size:16.5px; margin:0; }
+.plan .mono { margin:0 0 10px; color:var(--rust); }
+.note { font-size:15.5px; color:var(--muted); }
+dl.contact { display:grid; grid-template-columns:max-content 1fr; gap:8px 24px; margin:0; }
+dl.contact dt { color:var(--muted); }
+dl.contact dd { margin:0; }
+footer { border-top:1px solid var(--rule); color:var(--muted); font-size:15px; padding:20px 0 48px; }
+footer a { margin-right:14px; }
 footer .copy { margin:14px 0 0; font-size:14px; }
+footer .copy a { margin:0; }
+@media (max-width:620px) {
+  h1 { font-size:2.2rem; }
+  .hero { padding-top:44px; }
+  .features, .plans { grid-template-columns:1fr; }
+  dl.contact { grid-template-columns:1fr; gap:2px; }
+  dl.contact dd { margin-bottom:12px; }
+  .shots figure { flex-basis:200px; }
+  .shots img { width:200px; }
+}
 </style>
 </head>
 <body>
 <main>
-<img src="/icon.png" alt="" width="96" height="96">
-<h1>Professor Fin</h1>
-<p>A fishing companion for your phone: how the fishing looks for your water today, a plan for the trip, and a journal that remembers every catch.</p>
-<p class="soon">Coming to the App Store</p>
-<p>Questions, or want a photo of yours taken down? Write to <a href="mailto:info@kuschapps.com">info@kuschapps.com</a>.</p>
-<footer>
-<a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/removal">Removal requests</a>
-<p class="copy">&copy; 2026 Kusch Apps LLC</p>
-</footer>
+<div class="wrap hero">
+  <img class="icon" src="/icon.png" alt="Professor Fin app icon" width="96" height="96">
+  <h1>Professor Fin</h1>
+  <p class="tagline">Know when to go, where to fish and what to throw.</p>
+  <p class="lede">Professor Fin reads the weather, the water and the season for your spot, then tells you how to fish it today. It covers over 120 freshwater and coastal species, plans your trips, and keeps a journal that remembers every catch.</p>
+  <p class="mono status">Coming soon to the App Store for iPhone</p>
+</div>
+
+<div class="shots" aria-label="App screenshots">
+  <figure>
+    <img src="/images/screen-peek.jpg" alt="Fish Now screen rating Spanish mackerel as Prime, with the best window and the reason" width="375" height="812" loading="lazy">
+    <figcaption>Is it worth going? A verdict, the best window and the reason, for the fish and water you pick.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/screen-hourly.jpg" alt="Hour-by-hour activity bars and a 24-hour weather strip" width="375" height="812" loading="lazy">
+    <figcaption>Hour by hour: when the bite turns on and when it fades, with the weather beside it.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/screen-tips.jpg" alt="A where-to-fish tip with a depth diagram" width="375" height="812" loading="lazy">
+    <figcaption>Where, what and how: the depth to start at, what to tie on, and how to work it.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/screen-learn.jpg" alt="Learn screen showing illustrated species entries" width="375" height="812" loading="lazy">
+    <figcaption>Learn the species, rigs, tackle and techniques. It works offline once opened.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/screen-onboarding.jpg" alt="Setup screen asking experience level and how you fish" width="375" height="812" loading="lazy">
+    <figcaption>Tell it how you fish, and the advice fits the way you fish.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      <div>
+        <h3>Today's outlook</h3>
+        <p>Pick a species and a spot. Professor Fin rates the day Poor, Fair, Good or Prime, shows the best window and says why, from water temperature, light, wind, pressure, tide and season.</p>
+      </div>
+      <div>
+        <h3>Where, what and how</h3>
+        <p>On a fishing day you get the full forecast: a score from 0 to 100 and its reasons, the hour-by-hour strip, and tips for where to start, what to tie on and how fast to work it.</p>
+      </div>
+      <div>
+        <h3>Trip plans</h3>
+        <p>Answer four quick questions and get a plan for the day and place you choose. Refresh it on the morning of the trip and check in when you arrive.</p>
+      </div>
+      <div>
+        <h3>A journal that fills itself in</h3>
+        <p>Log a catch with up to six photos. The weather, pressure, moon, tide and water temperature at that time and place are saved with it, so you can see later what worked.</p>
+      </div>
+      <div>
+        <h3>Learn</h3>
+        <p>An illustrated reference to the species, rigs, tackle and techniques, with a start-here guide for each way of fishing: casting, fly, bait, float, trolling, jigging, drifting, surf and pier, ice and more.</p>
+      </div>
+      <div>
+        <h3>Ask Professor Fin</h3>
+        <p>Ask fishing questions with your conditions already loaded. The chat and photo species ID use AI and stay off until you allow them; you can turn them off any time in Settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the forecast comes from</h2>
+    <p>Each forecast combines live conditions for your spot with what is known about how each fish behaves.</p>
+    <ul>
+      <li><strong>Weather:</strong> forecasts and recent history from Open-Meteo.</li>
+      <li><strong>Water temperature and flow:</strong> USGS stream gauges, NOAA buoys and stations along the coast, your own readings when you enter them, and an estimate when there is no gauge nearby.</li>
+      <li><strong>Tides:</strong> NOAA tide predictions.</li>
+      <li><strong>Moon and daylight:</strong> moon phase, solunar periods, sunrise and sunset, worked out for your location.</li>
+      <li><strong>The fish:</strong> a species-by-species rulebook drawn from published fisheries research and agency guides, with every source cited.</li>
+    </ul>
+    <p class="note">The app links to your state's fishing regulations next to the forecast. Always check the current rules for your water before you go.</p>
+  </section>
+
+  <section>
+    <h2>Free, and when you want more</h2>
+    <div class="plans">
+      <div class="plan">
+        <p class="mono">Free, always</p>
+        <ul>
+          <li>Today's outlook for every species: is it worth going, the best window, and why</li>
+          <li>Learn: species, rigs, tackle and techniques</li>
+          <li>Your catch journal</li>
+          <li>Community tips and catches</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <p class="mono">Two fishing days a month, free</p>
+        <ul>
+          <li>Four in your first 30 days</li>
+          <li>A fishing day opens everything for that date, for any species and any water</li>
+          <li>The score and its reasons, the hour-by-hour strip, the tips, trip plans and the chat</li>
+          <li>You choose when to start one; nothing starts on its own</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Want every day fully open? Pro does that. Prices will be shown in the App Store at launch.</p>
+  </section>
+
+  <section>
+    <h2>Your data</h2>
+    <ul>
+      <li>We do not sell your personal information.</li>
+      <li>AI features stay off until you allow them.</li>
+      <li>You can delete your account from Settings in the app.</li>
+    </ul>
+    <p>The <a href="/privacy">privacy policy</a> lists what the app collects and why.</p>
+  </section>
+
+  <section>
+    <h2>Questions?</h2>
+    <p>See <a href="/support">help and support</a>, or write to us.</p>
+    <dl class="contact">
+      <dt>Email</dt>
+      <dd><a href="mailto:info@kuschapps.com">info@kuschapps.com</a></dd>
+      <dt>Mail</dt>
+      <dd>Kusch Apps LLC, PO Box 151, Bargersville, IN 46106</dd>
+      <dt>Your photo in the app?</dt>
+      <dd><a href="/removal">Ask us to take it down</a></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <a href="/support">Support</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/removal">Removal requests</a>
+    <p class="copy">Professor Fin is made by <a href="https://kuschapps.com/">Kusch Apps LLC</a>. &copy; 2026 Kusch Apps LLC</p>
+  </footer>
+</div>
 </main>
 </body>
 </html>
