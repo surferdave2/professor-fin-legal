@@ -24,6 +24,8 @@ p, li { overflow-wrap:anywhere; }
 ul, ol { padding-left:1.4em; }
 li { margin:.3em 0; }
 footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+footer a { margin-right:14px; }
+mark.todo { background:#ffe27a; color:#1d2a33; padding:0 .2em; font-weight:600; }
 </style>
 </head>
 <body>
@@ -35,8 +37,8 @@ footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--rule); co
 </nav>
 <h1>Privacy Policy</h1>
 <p><strong>Professor Fin</strong><br>
-Effective date: October 25, 2026<br>
-Version: 2026-11-revision-1</p>
+Effective date: <mark class="todo">[TODO for David: effective date, the day this page goes live]</mark><br>
+Version: 2026-12-revision-1</p>
 <p>Kusch Apps LLC ("Kusch Apps," "we," "us") makes Professor Fin. This policy explains what information we collect, how we use and share it, and the choices you have. It applies to the Professor Fin app and related services. Our <a href="https://professorfin.kuschapps.com/terms">Terms of Use</a> also apply.</p>
 <h2>1. Information we collect</h2>
 <p><strong>Information you give us.</strong>
@@ -46,7 +48,7 @@ Version: 2026-11-revision-1</p>
 - Your agreements. We keep a record of when you agreed to our Terms and Privacy Policy and, each time you share a Photo, of your confirmation about the people in it, with the versions of our texts you saw.
 - Content you choose to share in Community: Photos, and Tips (written words and catch details such as species, month, and general conditions).
 - Your Community name. Before you share anything in Community, you choose a name. It is shown to other users on everything you share, and an automated AI check looks at the name when you choose it.
-- Your profile answers. When you set up your profile, we ask about your experience, the species you target, your goals, and how you fish (your fishing styles). We use them inside the app to tailor what we show you, and they are deleted when you delete your account.
+- Your profile answers. When you set up your profile, we ask about your experience, the species you target, your goals, and how you fish (your fishing styles). We use them inside the app to tailor what we show you. Your fishing styles are also sent to our AI provider with your messages to the AI guide, so that its answers fit how you fish. Your answers are not shown to other users, they are included if you ask for a copy of your data, and they are deleted when you delete your account.
 - Your fishing activity in the app, such as trips and catches you log, the fishing days you start or reserve, and messages you send to the app's AI guide.
 - Messages you send us, and reports you make.</p>
 <p><strong>Information collected as you use the app.</strong>
@@ -66,7 +68,7 @@ Version: 2026-11-revision-1</p>
 <h2>5. How we share information</h2>
 <p>We share information only as follows:</p>
 <ul>
-<li><strong>Service providers</strong> that help us run Professor Fin, such as hosting and storage, AI services (including Anthropic, which receives each shared Photo, each shared text, and the Community name you choose so the automated checks can run, and the content of messages to the app's AI guide), maps and weather, billing (including RevenueCat, which receives your purchase receipt and your account's identifier), email delivery, and crash and error reporting (Sentry, which receives the error together with the device type, operating system and app version, the time zone, and an anonymous install identifier). They may use information only to provide services to us.</li>
+<li><strong>Service providers</strong> that help us run Professor Fin, such as hosting and storage, AI services (Anthropic, which receives each shared Photo and shared text and the Community name you choose, for an automated check; the messages you send to the AI guide, together with the forecast for the place, any trip plan, the water's name, the fishing styles from your profile, and a summary of your logged catches; photos you ask the app to read, such as for a species guess, with a list of the fish found near where you are (your location itself is not sent); and the wording of feedback you send us), map, weather, and place-lookup services (such as Open-Meteo, MapTiler, OpenStreetMap's Nominatim and Overpass, NOAA, and USGS, which receive the coordinates of the place you look at, but not your name, email address, or account), billing (including RevenueCat, which receives your purchase receipt and your account's identifier), email delivery, and crash and error reporting (Sentry, which receives the error together with the device type, operating system and app version, the time zone, technical details of the error, such as the screens and actions that led up to it, and a random install identifier that is not linked to your account). They may use information only to provide services to us.</li>
 <li><strong>Other users</strong>, only what you choose to share in Community.</li>
 <li><strong>Legal and safety reasons</strong>, when we believe disclosure is required by law or needed to protect people, Professor Fin, or our rights.</li>
 <li><strong>Business changes</strong>, such as a sale, merger, or financing, in which case this policy continues to apply to your information unless we tell you otherwise.</li>
@@ -75,21 +77,24 @@ Version: 2026-11-revision-1</p>
 <h2>6. How long we keep information</h2>
 <p>We keep information while your account is active and as long as needed for the purposes in this policy.</p>
 <ul>
-<li><strong>Photos</strong> are kept until you unshare them, they are removed, or you delete your account, whichever comes first. We then delete them from our live systems promptly. Copies may remain in routine backups and system logs held by us or our service providers (our own server logs are kept for 30 days) for a limited period in the ordinary course, after which they are overwritten. Our AI provider may keep a copy of a Photo for a limited time under its own policies. We may keep content longer where the law requires or to address safety or abuse issues. A Photo that a reviewer rejects for child safety is not deleted: it is kept hidden from everyone, including after you delete your account, so that it can be reported and preserved where the law requires.</li>
-<li><strong>Tips</strong> can remain after you unshare them or delete your account, without your name, account, location, or exact date. We remove the link to your account, and we will not try to re-identify them or let others do so.</li>
+<li><strong>Photos</strong> are kept until you unshare them, they are removed, or you delete your account, whichever comes first. We then delete them from our live systems promptly. Copies may remain in routine backups and system logs held by us or our service providers (our own server logs are kept for 30 days) in the ordinary course, after which they are overwritten. Backups are overwritten within <mark class="todo">[TODO for David: number of days, from the database provider's recovery window]</mark> days. Our AI provider may keep a copy of a Photo for a limited time under its own policies. We may keep content longer where the law requires or to address safety or abuse issues. A Photo that a reviewer rejects for child safety is kept hidden from everyone and may be kept after you delete your account, for as long as the law requires or allows (generally one year after we report it to the authorities). If we report it, we keep the related records with it for that time. If we do not report it, we delete it 90 days after it was rejected.</li>
+<li><strong>Tips</strong> can remain after you unshare them or delete your account, without your name, account, location, or exact date. We remove the link to your account, and we will not try to re-identify them or let others do so. When you delete your account, a tip's count of how many anglers it worked for keeps your earlier entry as a random one, with nothing that links back to you.</li>
 <li><strong>Account information</strong> is deleted or de-identified when you delete your account, except where we need to keep it for legal, security, or accounting reasons.</li>
 <li><strong>Conversations with the AI guide</strong> are kept so that the guide can continue them, until you delete your account.</li>
 <li><strong>Deleted catches.</strong> When you delete a catch, it moves to Recently Deleted in the app and is kept there for 30 days, with its photos, place, and notes, and then removed. You can remove it sooner, and deleting your account removes it with everything else. If you had shared the catch in Community, that copy is taken down as soon as you delete the catch.</li>
 <li><strong>Your Community name</strong> is deleted when you delete your account, and the name becomes available to others. Tips you shared can remain without your name, as described above, and then show as from a former contributor.</li>
-<li><strong>The phone code and its free-day count.</strong> While your account exists, the free days counted for your phone are tied to it. When you delete your account, the days you had already used stay counted for the phone as an anonymous count (the code and the dates, with no name, email address, account, or location), so that deleting and re-creating an account does not give the phone more free days. Reservations for days that had not begun are given back. A phone we have not seen for 12 months is removed together with its count.</li>
+<li><strong>The phone code and its free-day count.</strong> While your account exists, the free days counted for your phone are tied to it. When you delete your account, the days you had already used stay counted for the phone, kept only with the phone code and the dates, with no name, email address, account, or location, so that deleting and re-creating an account does not give the phone more free days. We keep this to prevent abuse of the free allowance. Reservations for days that had not begun are given back. The day-by-day record of a phone's free days is deleted 90 days after we last see the phone. The phone code and the date we first saw it are kept for 12 months after we last see the phone, so that the one-time welcome allowance for a new phone is given only once per phone.</li>
+<li><strong>Records of what you agreed to.</strong> After you delete your account we keep a record of which versions of our Terms you accepted and when, for 3 years, and the record of the contributor licence you accepted for each Tip that remains, for as long as that Tip is shown. These records hold only version names and times, linked to a random value, without your name or email address. We keep them to show what terms applied if there is a later dispute. Your confirmation about the people in a Photo is deleted with the Photo, unless the Photo was the subject of a report or removal request, in which case it is kept with that request.</li>
 <li><strong>Moderation records</strong> show that a Photo was hidden, reinstated, or removed, and why. They do not contain your name, email address, or account.</li>
 </ul>
 <h2>7. Your choices and rights</h2>
-<p>You can unshare anything you shared, delete your account in the app, and turn off location in your device settings. You can ask us to access, correct, or delete your information by emailing <a href="mailto:info@kuschapps.com">info@kuschapps.com</a>.</p>
+<p>You can unshare anything you shared, delete your account in the app, and turn off location in your device settings. You can download a copy of your data in Settings. You can ask us to access, correct, or delete your information by emailing <a href="mailto:info@kuschapps.com">info@kuschapps.com</a>.</p>
 <p>Depending on where you live, such as California and other states with privacy laws, you may have additional rights, including to know what we hold about you, to correct or delete it, and to not be treated differently for using these rights. We will respond as the law requires. You may use an authorized agent, and we may need to confirm your identity. If we deny a request, you can ask us to reconsider by replying to our message.</p>
 <p>We do not sell personal information or share it for cross-context advertising, as those terms are used in US state privacy laws.</p>
+<p><strong>Do Not Track.</strong> Professor Fin does not track you across other companies' apps or websites, and it does not let other companies collect information about your activity in our app over time for that purpose. Because there is no such tracking to switch off, the app does not respond differently to "Do Not Track" signals.</p>
 <h2>8. Children</h2>
 <p>Professor Fin is for people 13 and older. We do not knowingly collect personal information from children under 13. If we learn that an account belongs to someone under 13, we will close it and delete the information associated with it. If you believe a child under 13 has an account, please contact us.</p>
+<p>Users aged 13 to 17 are welcome. We do not show them ads, sell their information or build profiles of them, and we use their location only to give the forecast they ask for.</p>
 <p>Fishing photos often include children, usually posted by a parent or guardian. A parent or guardian can ask us to remove a photo of their child at any time by following the steps on our <a href="https://professorfin.kuschapps.com/removal">Copyright and Removal Requests</a> page.</p>
 <h2>9. Security</h2>
 <p>We use reasonable measures to protect your information, such as encryption in transit and access controls. No system is completely secure, so we cannot guarantee security.</p>
@@ -101,7 +106,7 @@ Version: 2026-11-revision-1</p>
 <p>Kusch Apps LLC<br>
 PO Box 151, Bargersville, IN 46106<br>
 <a href="mailto:info@kuschapps.com">info@kuschapps.com</a></p>
-<footer>&copy; 2026 Kusch Apps LLC</footer>
+<footer><a href="https://professorfin.kuschapps.com/terms">Terms</a><a href="https://professorfin.kuschapps.com/privacy">Privacy</a><a href="https://professorfin.kuschapps.com/removal">Removal requests</a><br>&copy; 2026 Kusch Apps LLC</footer>
 </main>
 </body>
 </html>
